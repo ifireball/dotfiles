@@ -1,14 +1,47 @@
 {
+  "plugins": {
+    "gcalendar": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gcalendar",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.7"
+      }
+    },
+    "gdrive": {
+      "installProvenance": {
+        "installedAt": "2026-12-14T15:56:48.335506613Z"
+      },
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdrive",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.13"
+      }
+    },
+    "swarm": {
+      "enabled": true
+    }
+  },
   "userSettings": {
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_AUTO",
+    "enableTerminalSandbox": true,
     "globalPermissionGrants": {
       "allow": [
-        "command(which)",
-        "command(ghq)",
-        "command(git config)",
-        "command(ls)"
+        "command(ps)",
+        "command(/home/bkorren/.gemini/config/plugins/gcalendar/skills/gcalendar/scripts/gcalendar --version)",
+        "command(gcalendar readonly)",
+        "command(gcalendar auth)",
+        "command(gcalendar mutate create)",
+        "command(python3 /home/bkorren/.gemini/antigravity/brain/ae813775-ed1f-4709-a970-fde85b9bd35b/scratch/create_ooo_events.py)",
+        "command(python3 -c \"\nimport subprocess, json\n\ndates = [\n    ('2027-02-21', 'Q1 Red Hat Recharge'),\n    ('2027-04-21', 'Passover Eve'),\n    ('2027-04-22', 'First Holiday Passover'),\n    ('2027-04-27', 'Second Passover Eve'),\n    ('2027-04-28', 'Second Holiday Passover'),\n    ('2027-05-10', 'Q2 Red Hat Recharge'),\n    ('2027-05-11', 'Independence Day Eve (half day, pm)'),\n    ('2027-05-12', 'Independence Day'),\n    ('2027-06-10', 'Shavuot Eve (half day, pm)'),\n    ('2027-08-22', 'Q3 Red Hat Recharge'),\n    ('2027-10-03', 'Rosh Hashana'),\n    ('2027-10-10', 'Yom Kipur Eve'),\n    ('2027-10-11', 'Yom Kipur'),\n]\n\nfor d, name in dates:\n    res = subprocess.run(['gcalendar', 'readonly', 'events', '--date', d, '--json'], capture_output=True, text=True)\n    if res.returncode == 0:\n        events = json.loads(res.stdout)\n        ooo_events = [e for e in events if e.get('eventType') == 'outOfOffice']\n        if ooo_events:\n            print(f'{d} ({name}): ALREADY HAS OOO -\u003e {[e[\\\"summary\\\"] for e in ooo_events]}')\n        else:\n            print(f'{d} ({name}): NO OOO FOUND')\n    else:\n        print(f'{d} ({name}): Error querying ({res.stderr.strip()})')\n\")",
+        "command(python3 -c \"\nimport subprocess\n\nnew_events = [\n    {\n        'summary': 'OOO - Q1 Red Hat Recharge',\n        'start': '2027-02-21T00:00:00+02:00',\n        'end': '2027-02-21T23:59:59+02:00',\n        'msg': 'I am out of the office for Red Hat Recharge Day and will not be attending meetings.'\n    },\n    {\n        'summary': 'OOO - Q2 Red Hat Recharge',\n        'start': '2027-05-10T00:00:00+03:00',\n        'end': '2027-05-10T23:59:59+03:00',\n        'msg': 'I am out of the office for Red Hat Recharge Day and will not be attending meetings.'\n    },\n    {\n        'summary': 'OOO - Rosh Hashana',\n        'start': '2027-10-03T00:00:00+03:00',\n        'end': '2027-10-03T23:59:59+03:00',\n        'msg': 'I am out of the office for Rosh Hashana and will not be attending meetings.'\n    }\n]\n\nfor ev in new_events:\n    cmd = [\n        'gcalendar', 'mutate', 'create',\n        '--summary', ev['summary'],\n        '--start', ev['start'],\n        '--end', ev['end'],\n        '--ooo',\n        '--ooo-decline-mode', 'declineAllConflictingInvitations',\n        '--ooo-message', ev['msg']\n    ]\n    res = subprocess.run(cmd, capture_output=True, text=True)\n    print(res.stdout.strip())\n\")"
       ]
     },
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
+    "permissionGrantsV2Migrated": true,
+    "permissionPreset": "AGENT_PERMISSION_PRESET_AUTO",
     "remoteControlHostname": "fedora-turbo-orbit",
-    "themeMode": "THEME_MODE_INHERIT"
+    "sandboxEnabledAtV2Migration": true,
+    "themeMode": "THEME_MODE_INHERIT",
+    "useAiCredits": false
   }
 }
