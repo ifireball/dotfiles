@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+shim_dir="${HOME}/.local/libexec/orca-sigstore"
+
+gitsign_bin="$(command -v gitsign || true)"
+if [[ -z "$gitsign_bin" ]] && command -v mise >/dev/null 2>&1; then
+  gitsign_bin="$(mise which gitsign 2>/dev/null || true)"
+fi
+if [[ -z "$gitsign_bin" || ! -x "$gitsign_bin" ]]; then
+  printf 'orca-gitsign: could not find an executable gitsign on PATH or via mise\n' >&2
+  exit 127
+fi
+
+PATH="${shim_dir}:${PATH}"
+export PATH
+exec "$gitsign_bin" "$@"

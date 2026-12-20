@@ -22,7 +22,7 @@
 [gpg]
 	format = x509
 [gpg "x509"]
-	program = gitsign
+	program = /home/bkorren/.local/bin/orca-gitsign
 [ghq]
 	root = /home/bkorren/src
 [ghq "https://gitlab.cee.redhat.com"]
@@ -34,6 +34,8 @@
 	matchCommitter = true
 [credential "https://gitlab.cee.redhat.com"]
 	oauthClientId = a9428f31f3f41b88965c6da150420602f379d2d25b200f5edc0071e3ee91c63b
+	helper = 
+	helper = !/home/bkorren/.local/share/mise/installs/gitlab-gitlab-org-cli/1.138.0/bin/glab auth git-credential
 [format]
 	signOff = true
 [credential "https://github.com"]

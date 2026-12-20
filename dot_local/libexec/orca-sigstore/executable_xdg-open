@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -u
+
+native_xdg_open=/usr/bin/xdg-open
+url="${1-}"
+
+if [[ $# -ne 1 || "$url" != https://oauth2.sigstore.dev/* ]]; then
+  exec "$native_xdg_open" "$@"
+fi
+
+orca_cli="${ORCA_CLI_COMMAND:-}"
+if [[ -n "$orca_cli" && -x "$orca_cli" ]]; then
+  if "$orca_cli" tab create --url "$url" --json >/dev/null 2>&1; then
+    exit 0
+  fi
+fi
+
+exec "$native_xdg_open" "$@"
