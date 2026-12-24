@@ -2,3 +2,4 @@
 scripts/
 executable_scripts/
 executable_dot_cursor/
+tests/
