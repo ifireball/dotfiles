@@ -24,3 +24,7 @@ On this machine, I use mise to manage the tools I need to work on various repos.
 When a direct tool, a CLI tool or API access are available for obtaining or manipulating certain data, use of that should be preferred over using a browser.
 
 For example, GitHub data that can be accessed or manipulated using the `gh` CLI tool should be accessed using it rather then the browser.
+
+## Cloudflare
+
+When interacting with Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.

@@ -25,3 +25,7 @@
 ## Prefer direct data access
 
 - Prefer a suitable CLI, API, or other direct tool over a browser for obtaining or manipulating data. For example, use `gh` for GitHub tasks when it supports the needed operation.
+
+## Cloudflare
+
+- When interacting with Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.

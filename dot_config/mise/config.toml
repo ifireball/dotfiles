@@ -22,6 +22,7 @@ bitwarden = "2026.7.0"
 "npm:@earendil-works/pi-coding-agent" = "1.10.0"
 "gitlab:gitlab-org/cli" = "1.138.0"
 "aqua:google-antigravity/antigravity-cli" = "1.6.4"
+"npm:cf" = "1.4.0"
 
 [settings]
 experimental = true
