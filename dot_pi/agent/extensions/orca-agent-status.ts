@@ -1503,7 +1503,7 @@ export default function (pi): void {
 
   onStatus('session_before_compact', (event, ctx) => {
     if (replyFinishedAt === undefined || isHeldByChildren()) return
-    if (event?.willRetry === true || event?.reason === 'overflow') return
+    if (event?.willRetry === true) return
     if (typeof ctx?.hasPendingMessages === 'function' && ctx.hasPendingMessages()) return
     post('compaction_start', { turn_completed_at: replyFinishedAt })
   })
