@@ -1,0 +1,11 @@
+[Unit]
+Description=Ollama idle-shutdown socket proxy (127.0.0.1:11434 -> 127.0.0.1:11435)
+Requires=ollama.service
+After=ollama.service
+Requires=ollama-proxy.socket
+After=ollama-proxy.socket
+
+[Service]
+Type=notify
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do /usr/bin/curl -fsS --max-time 2 http://127.0.0.1:11435/api/version >/dev/null 2>&1 && exit 0; sleep 0.5; done; exit 1'
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=15m 127.0.0.1:11435

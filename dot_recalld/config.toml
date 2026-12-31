@@ -1,0 +1,13 @@
+# Global recalld and recalld-cli configuration
+timezone = "local"
+server_url = "http://127.0.0.1:7680"
+default_namespace = "default"
+
+[embedding]
+provider = "ollama"
+model_name = "embeddinggemma:300m"
+base_url = "http://localhost:11434"
+dimensions = 768
+
+[ui]
+enabled = true
