@@ -11,3 +11,7 @@ dimensions = 768
 
 [ui]
 enabled = true
+
+[namespaces]
+mode = "single"
+
