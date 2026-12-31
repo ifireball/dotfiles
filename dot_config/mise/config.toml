@@ -23,6 +23,8 @@ bitwarden = "2026.7.0"
 "gitlab:gitlab-org/cli" = "1.138.0"
 "aqua:google-antigravity/antigravity-cli" = "1.6.4"
 "npm:cf" = "1.4.0"
+ollama = "latest"
+"github:calebevans/recalld" = "latest"
 
 [settings]
 experimental = true
